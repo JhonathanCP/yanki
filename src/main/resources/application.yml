@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: yanki-service
+  #config:
+    #import: configserver:http://configserver:8989
+
+server:
+  port: 8085
+  error:
+    include-message: always
