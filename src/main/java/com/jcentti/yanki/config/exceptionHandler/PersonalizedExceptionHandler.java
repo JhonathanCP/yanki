@@ -1,6 +1,7 @@
 package com.jcentti.yanki.config.exceptionHandler;
 
 import com.jcentti.yanki.config.exceptionHandler.exception.ResourceNotFoundException;
+import com.jcentti.yanki.config.exceptionHandler.exception.NotAvailableException;
 import com.jcentti.yanki.config.exceptionHandler.response.ErrorResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -24,9 +25,8 @@ public class PersonalizedExceptionHandler {
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    @ExceptionHandler(ResourceNotFoundException.class)
-    public ErrorResponse notAvailableExceptionHandler(
-            ResourceNotFoundException ex) {
+    @ExceptionHandler(NotAvailableException.class)
+    public ErrorResponse notAvailableExceptionHandler(NotAvailableException ex) {
         log.error("Service not available for payment");
         log.debug("Exception Details: ", ex);
         return ErrorResponse.builder()
